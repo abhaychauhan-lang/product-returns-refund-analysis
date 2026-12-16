@@ -1,0 +1,757 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Product Returns &amp; Refund Analysis</title>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --navy: #0f172a;
+      --accent: #1d4ed8;
+      --accent-soft: #dbeafe;
+      --danger: #dc2626;
+      --danger-soft: #fee2e2;
+      --warn: #d97706;
+      --warn-soft: #fef3c7;
+      --ok: #059669;
+      --ok-soft: #d1fae5;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.08), 0 4px 14px rgba(15, 23, 42, 0.04);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+    }
+    header {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+      color: #fff;
+      padding: 18px 28px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .brand h1 { margin: 0; font-size: 1.35rem; font-weight: 700; letter-spacing: -0.01em; }
+    .brand p { margin: 3px 0 0; font-size: 0.85rem; color: #cbd5e1; }
+    .header-actions { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+    .pill {
+      background: rgba(255,255,255,0.14);
+      border: 1px solid rgba(255,255,255,0.22);
+      color: #fff;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+    .btn {
+      background: #2563eb;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 8px 14px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+    }
+    .btn:hover { background: #1d4ed8; }
+    .btn-ghost {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-ghost:hover { background: var(--surface-alt); }
+    .container { max-width: 1380px; margin: 0 auto; padding: 20px 24px 48px; }
+    .tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 10px;
+      flex-wrap: wrap;
+    }
+    .tab-btn {
+      background: transparent;
+      border: 1px solid transparent;
+      border-radius: 8px;
+      padding: 8px 16px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .tab-btn.active {
+      background: var(--surface);
+      color: var(--accent);
+      border-color: var(--border);
+      box-shadow: 0 1px 2px rgba(0,0,0,0.04);
+    }
+    .filters {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 12px;
+      align-items: end;
+    }
+    .filter-group label {
+      display: block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      margin-bottom: 5px;
+    }
+    .filter-group select, .filter-group input {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.88rem;
+      background: var(--surface-alt);
+      color: var(--text);
+    }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(205px, 1fr));
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 18px;
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+    }
+    .kpi-card::before {
+      content: "";
+      position: absolute;
+      left: 0; top: 0; bottom: 0;
+      width: 4px;
+      background: var(--accent);
+    }
+    .kpi-card.danger::before { background: var(--danger); }
+    .kpi-card.warn::before { background: var(--warn); }
+    .kpi-card.ok::before { background: var(--ok); }
+    .kpi-label { font-size: 0.76rem; font-weight: 700; text-transform: uppercase; color: var(--muted); letter-spacing: 0.03em; }
+    .kpi-val { font-size: 1.65rem; font-weight: 800; color: var(--navy); margin: 6px 0 3px; }
+    .kpi-sub { font-size: 0.8rem; color: var(--muted); }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(460px, 1fr)); gap: 18px; margin-bottom: 18px; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px 20px;
+      box-shadow: var(--shadow);
+    }
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 14px;
+      gap: 10px;
+    }
+    .card-title { margin: 0; font-size: 1rem; font-weight: 700; color: var(--navy); }
+    .card-hint { font-size: 0.78rem; color: var(--muted); }
+    .bar-list { display: flex; flex-direction: column; gap: 10px; }
+    .bar-row { cursor: pointer; padding: 4px 6px; border-radius: 8px; transition: background 0.12s; }
+    .bar-row:hover { background: var(--surface-alt); }
+    .bar-meta { display: flex; justify-content: space-between; font-size: 0.84rem; margin-bottom: 4px; gap: 8px; }
+    .bar-name { font-weight: 600; color: var(--navy); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .bar-stat { font-weight: 700; color: var(--text); white-space: nowrap; }
+    .bar-track { height: 10px; background: #e2e8f0; border-radius: 999px; overflow: hidden; }
+    .bar-fill { height: 100%; border-radius: 999px; transition: width 0.35s ease; }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+    th, td { padding: 10px 12px; text-align: left; border-bottom: 1px solid var(--border); }
+    th {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      background: var(--surface-alt);
+      font-weight: 700;
+      position: sticky;
+      top: 0;
+    }
+    td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+    tr:hover td { background: #f8fafc; }
+    .badge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 0.74rem; font-weight: 700; }
+    .badge-high { background: var(--danger-soft); color: #991b1b; }
+    .badge-med { background: var(--warn-soft); color: #92400e; }
+    .badge-low { background: var(--ok-soft); color: #065f46; }
+    .badge-info { background: var(--accent-soft); color: #1e40af; }
+    .hidden { display: none !important; }
+    .svg-box { width: 100%; overflow-x: auto; }
+    @media (max-width: 600px) {
+      .grid-2 { grid-template-columns: 1fr; }
+      header { padding: 14px 16px; }
+      .container { padding: 14px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <h1>Product Returns &amp; Refund Analysis</h1>
+      <p>Star Schema Analytics Dashboard (INR ₹) &bull; Python + Oracle SQL Model + Data Quality Audit</p>
+    </div>
+    <div class="header-actions">
+      <span class="pill" id="scopePill">Loading...</span>
+      <a class="btn" href="https://github.com/akash0451/returns-refund-analysis" target="_blank" rel="noopener">GitHub Repo</a>
+    </div>
+  </header>
+
+  <div class="container">
+    <div class="tabs">
+      <button class="tab-btn active" onclick="switchTab('overview', this)">Executive Overview</button>
+      <button class="tab-btn" onclick="switchTab('products', this)">Product Risk Explorer</button>
+      <button class="tab-btn" onclick="switchTab('dq', this)">Data Quality &amp; Orphan Audit</button>
+    </div>
+
+    <section class="filters" id="filterBar">
+      <div class="filter-group">
+        <label for="fCategory">Category</label>
+        <select id="fCategory" onchange="renderDashboard()"></select>
+      </div>
+      <div class="filter-group">
+        <label for="fReason">Return Reason</label>
+        <select id="fReason" onchange="renderDashboard()"></select>
+      </div>
+      <div class="filter-group">
+        <label for="fChannel">Sales Channel</label>
+        <select id="fChannel" onchange="renderDashboard()"></select>
+      </div>
+      <div class="filter-group">
+        <label for="fStartMonth">From Month</label>
+        <select id="fStartMonth" onchange="renderDashboard()"></select>
+      </div>
+      <div class="filter-group">
+        <label for="fEndMonth">To Month</label>
+        <select id="fEndMonth" onchange="renderDashboard()"></select>
+      </div>
+      <div class="filter-group">
+        <button class="btn btn-ghost" style="width:100%" onclick="resetFilters()">Reset Filters</button>
+      </div>
+    </section>
+
+    <div id="tab-overview">
+      <section class="kpi-grid" id="kpiGrid"></section>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">Return Rate (%) by Category</h2>
+            <span class="card-hint">Click a bar to drill into category</span>
+          </div>
+          <div class="bar-list" id="catBars"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">Top Return Reasons</h2>
+            <span class="card-hint">Matched return events &amp; refund impact</span>
+          </div>
+          <div class="bar-list" id="reasonBars"></div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-bottom: 18px;">
+        <div class="card-header">
+          <h2 class="card-title">Monthly Return Rate (%) &amp; Refund Trend</h2>
+          <span class="card-hint">Bars = Refund (₹) &bull; Line = Return Rate (%)</span>
+        </div>
+        <div class="svg-box" id="monthlyChart"></div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">Top 10 Products by Return Rate (%)</h2>
+            <span class="card-hint">Effective capped units returned / sold</span>
+          </div>
+          <div class="bar-list" id="topRateBars"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">Top 5 Products by Refund Exposure (₹) &amp; Channel Split</h2>
+            <span class="card-hint">Highest revenue leakage SKUs</span>
+          </div>
+          <div class="bar-list" id="topRefundBars" style="margin-bottom: 18px;"></div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Channel</th><th class="num">Sold</th><th class="num">Returned</th><th class="num">Rate %</th><th class="num">Refund (₹)</th></tr>
+              </thead>
+              <tbody id="channelTable"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="tab-products" class="hidden">
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">All Products Return Performance</h2>
+          <input type="text" id="prodSearch" placeholder="Search product name, SKU, or brand..." oninput="renderProductsTable()" style="max-width:300px;padding:7px 11px;border:1px solid var(--border);border-radius:8px;" />
+        </div>
+        <div class="table-wrap" style="max-height: 580px;">
+          <table>
+            <thead>
+              <tr>
+                <th>SKU</th><th>Product Name</th><th>Category</th><th>Brand</th>
+                <th class="num">Sold</th><th class="num">Returned</th><th class="num">Return Rate</th>
+                <th class="num">Gross Rev (₹)</th><th class="num">Refund (₹)</th>
+              </tr>
+            </thead>
+            <tbody id="allProductsBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div id="tab-dq" class="hidden">
+      <section class="kpi-grid" id="dqKpiGrid"></section>
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">Automated Post-Clean Validation Checks</h2>
+            <span class="card-hint">Generated by data_quality_checks.py</span>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Validation Check</th><th>Status</th><th>Detail</th></tr></thead>
+              <tbody id="dqChecksBody"></tbody>
+            </table>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">Edge-Case Remediation Summary</h2>
+            <span class="card-hint">Raw vs. Cleaned Reconciliation</span>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Edge Case / Transformation</th><th class="num">Rows</th></tr></thead>
+              <tbody id="dqRemediationBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">Quarantined Orphan Returns (No Matching Order / Order-Product)</h2>
+          <span class="card-hint">Exported to data/cleaned/orphan_returns.csv</span>
+        </div>
+        <div class="table-wrap" style="max-height: 440px;">
+          <table>
+            <thead>
+              <tr>
+                <th>Return ID</th><th>Order ID</th><th>Product</th><th>Category</th>
+                <th>Return Date</th><th>Reason</th><th>Orphan Type</th><th class="num">Refund (₹)</th><th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="orphanBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let WAREHOUSE = null;
+    let allProductsCache = [];
+
+    const fmtNum = (n) => Number(n || 0).toLocaleString("en-IN");
+    const fmtInr = (n) => "₹" + Number(n || 0).toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    const fmtInrShort = (n) => {
+      const v = Number(n || 0);
+      if (v >= 10000000) return "₹" + (v / 10000000).toFixed(2) + " Cr";
+      if (v >= 100000) return "₹" + (v / 100000).toFixed(2) + " L";
+      return "₹" + v.toLocaleString("en-IN", { maximumFractionDigits: 0 });
+    };
+
+    function riskBadge(rate) {
+      if (rate >= 15) return `<span class="badge badge-high">${rate.toFixed(2)}%</span>`;
+      if (rate >= 9) return `<span class="badge badge-med">${rate.toFixed(2)}%</span>`;
+      return `<span class="badge badge-low">${rate.toFixed(2)}%</span>`;
+    }
+
+    function switchTab(name, btn) {
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      ["overview", "products", "dq"].forEach(t => {
+        document.getElementById("tab-" + t).classList.toggle("hidden", t !== name);
+      });
+      document.getElementById("filterBar").classList.toggle("hidden", name === "dq");
+    }
+
+    function initFilters() {
+      const f = WAREHOUSE.filters;
+      const fillSelect = (id, items, defaultLabel) => {
+        const el = document.getElementById(id);
+        el.innerHTML = defaultLabel ? `<option value="All">${defaultLabel}</option>` : "";
+        items.forEach(item => {
+          const opt = document.createElement("option");
+          opt.value = item;
+          opt.textContent = item;
+          el.appendChild(opt);
+        });
+      };
+      fillSelect("fCategory", f.categories, "All Categories");
+      fillSelect("fReason", f.reasons, "All Reasons");
+      fillSelect("fChannel", f.channels, "All Channels");
+      fillSelect("fStartMonth", f.months, null);
+      fillSelect("fEndMonth", f.months, null);
+      document.getElementById("fStartMonth").value = f.months[0];
+      document.getElementById("fEndMonth").value = f.months[f.months.length - 1];
+    }
+
+    function resetFilters() {
+      document.getElementById("fCategory").value = "All";
+      document.getElementById("fReason").value = "All";
+      document.getElementById("fChannel").value = "All";
+      const sm = document.getElementById("fStartMonth");
+      const em = document.getElementById("fEndMonth");
+      if (sm.options.length) sm.selectedIndex = 0;
+      if (em.options.length) em.selectedIndex = em.options.length - 1;
+      renderDashboard();
+    }
+
+    function drillCategory(cat) {
+      const sel = document.getElementById("fCategory");
+      sel.value = sel.value === cat ? "All" : cat;
+      renderDashboard();
+    }
+
+    function filterReason(reason) {
+      const sel = document.getElementById("fReason");
+      sel.value = sel.value === reason ? "All" : reason;
+      renderDashboard();
+    }
+
+    function renderDashboard() {
+      if (!WAREHOUSE) return;
+      const f = WAREHOUSE.filters;
+      const prods = WAREHOUSE.products;
+      const reasonsMeta = WAREHOUSE.reasons_meta;
+
+      const selCat = document.getElementById("fCategory").value;
+      const selReason = document.getElementById("fReason").value;
+      const selChan = document.getElementById("fChannel").value;
+      const startIdx = f.months.indexOf(document.getElementById("fStartMonth").value);
+      const endIdx = f.months.indexOf(document.getElementById("fEndMonth").value);
+      const chanIdxFilter = selChan === "All" ? -2 : f.channels.indexOf(selChan);
+      const reasonIdxFilter = selReason === "All" ? -1 : f.reasons.indexOf(selReason);
+
+      const orderSet = new Set();
+      let unitsSold = 0, grossRev = 0;
+      let unitsRet = 0, retEvents = 0, totalRefund = 0;
+      let orphanCount = 0, orphanExposure = 0;
+
+      const prodMap = prods.map(p => ({ ...p, units_sold: 0, gross_revenue: 0, units_returned: 0, return_events: 0, total_refund: 0 }));
+      const chanMap = f.channels.map(c => ({ channel: c, units_sold: 0, units_returned: 0, total_refund: 0 }));
+      const monthMap = f.months.map(m => ({ year_month: m, units_sold: 0, units_returned: 0, total_refund: 0 }));
+      const reasonCounts = reasonsMeta.map(r => ({ ...r, return_events: 0, units_returned: 0, total_refund: 0 }));
+
+      for (const row of WAREHOUSE.oi) {
+        const [oid, pidx, cidx, midx, qty, ltot] = row;
+        if (selCat !== "All" && prods[pidx].category !== selCat) continue;
+        if (chanIdxFilter !== -2 && cidx !== chanIdxFilter) continue;
+        if (midx < startIdx || midx > endIdx) continue;
+
+        orderSet.add(oid);
+        unitsSold += qty;
+        grossRev += ltot;
+        prodMap[pidx].units_sold += qty;
+        prodMap[pidx].gross_revenue += ltot;
+        chanMap[cidx].units_sold += qty;
+        monthMap[midx].units_sold += qty;
+      }
+
+      for (const row of WAREHOUSE.ret) {
+        const [pidx, ridx, cidx, midx, eqty, ramt, isOrphan] = row;
+        if (selCat !== "All" && prods[pidx].category !== selCat) continue;
+        if (midx < startIdx || midx > endIdx) continue;
+        if (chanIdxFilter !== -2 && isOrphan === 0 && cidx !== chanIdxFilter) continue;
+        if (reasonIdxFilter !== -1 && ridx !== reasonIdxFilter) continue;
+
+        if (isOrphan === 1) {
+          orphanCount += 1;
+          orphanExposure += ramt;
+          continue;
+        }
+        unitsRet += eqty;
+        retEvents += 1;
+        totalRefund += ramt;
+        prodMap[pidx].units_returned += eqty;
+        prodMap[pidx].return_events += 1;
+        prodMap[pidx].total_refund += ramt;
+        if (cidx >= 0) {
+          chanMap[cidx].units_returned += eqty;
+          chanMap[cidx].total_refund += ramt;
+        }
+        monthMap[midx].units_returned += eqty;
+        monthMap[midx].total_refund += ramt;
+        reasonCounts[ridx].return_events += 1;
+        reasonCounts[ridx].units_returned += eqty;
+        reasonCounts[ridx].total_refund += ramt;
+      }
+
+      const retRate = unitsSold > 0 ? (unitsRet / unitsSold * 100) : 0;
+      const avgRefund = retEvents > 0 ? (totalRefund / retEvents) : 0;
+      const refPctRev = grossRev > 0 ? (totalRefund / grossRev * 100) : 0;
+
+      const activeReasons = reasonCounts.filter(r => r.return_events > 0).sort((a, b) => b.return_events - a.return_events);
+      activeReasons.forEach(r => { r.share_pct = retEvents > 0 ? (r.return_events / retEvents * 100).toFixed(2) : "0.00"; });
+      const topReason = activeReasons.length ? activeReasons[0].return_reason : "N/A";
+
+      document.getElementById("scopePill").textContent = `${fmtNum(orderSet.size)} Orders · ${fmtNum(unitsSold)} Units`;
+      document.getElementById("kpiGrid").innerHTML = `
+        <div class="kpi-card danger">
+          <div class="kpi-label">Return Rate %</div>
+          <div class="kpi-val">${retRate.toFixed(2)}%</div>
+          <div class="kpi-sub">${fmtNum(unitsRet)} returned / ${fmtNum(unitsSold)} sold</div>
+        </div>
+        <div class="kpi-card warn">
+          <div class="kpi-label">Total Refund Amount</div>
+          <div class="kpi-val">${fmtInr(totalRefund)}</div>
+          <div class="kpi-sub">${refPctRev.toFixed(2)}% of ${fmtInrShort(grossRev)} rev</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Avg Refund / Event</div>
+          <div class="kpi-val">${fmtInr(avgRefund)}</div>
+          <div class="kpi-sub">${fmtNum(retEvents)} matched return events</div>
+        </div>
+        <div class="kpi-card ok">
+          <div class="kpi-label">Top Return Reason</div>
+          <div class="kpi-val" style="font-size:1.35rem">${topReason}</div>
+          <div class="kpi-sub">Primary return driver in slice</div>
+        </div>
+        <div class="kpi-card danger">
+          <div class="kpi-label">Orphan Returns</div>
+          <div class="kpi-val">${fmtNum(orphanCount)}</div>
+          <div class="kpi-sub">Quarantined (${fmtInr(orphanExposure)})</div>
+        </div>
+      `;
+
+      const activeProds = prodMap.filter(p => p.units_sold > 0 || p.units_returned > 0).map(p => ({
+        ...p,
+        return_rate_pct: p.units_sold > 0 ? Number((p.units_returned / p.units_sold * 100).toFixed(2)) : 0,
+      }));
+
+      const catAggMap = {};
+      for (const p of activeProds) {
+        if (!catAggMap[p.category]) catAggMap[p.category] = { category: p.category, units_sold: 0, units_returned: 0, total_refund: 0 };
+        catAggMap[p.category].units_sold += p.units_sold;
+        catAggMap[p.category].units_returned += p.units_returned;
+        catAggMap[p.category].total_refund += p.total_refund;
+      }
+      const cats = Object.values(catAggMap).map(c => ({
+        ...c,
+        return_rate_pct: c.units_sold > 0 ? Number((c.units_returned / c.units_sold * 100).toFixed(2)) : 0,
+      })).sort((a, b) => b.return_rate_pct - a.return_rate_pct);
+
+      const maxCatRate = Math.max(...cats.map(c => c.return_rate_pct), 1);
+      document.getElementById("catBars").innerHTML = cats.map(c => {
+        const w = (c.return_rate_pct / maxCatRate * 100).toFixed(1);
+        const color = c.return_rate_pct >= 15 ? "#dc2626" : (c.return_rate_pct >= 9 ? "#d97706" : "#2563eb");
+        return `
+          <div class="bar-row" onclick="drillCategory('${c.category.replace(/'/g, "\\'")}')">
+            <div class="bar-meta">
+              <span class="bar-name">${c.category} (${fmtNum(c.units_returned)} / ${fmtNum(c.units_sold)})</span>
+              <span class="bar-stat">${c.return_rate_pct.toFixed(2)}% &bull; ${fmtInr(c.total_refund)}</span>
+            </div>
+            <div class="bar-track"><div class="bar-fill" style="width:${w}%;background:${color}"></div></div>
+          </div>`;
+      }).join("");
+
+      const maxEv = Math.max(...activeReasons.map(r => r.return_events), 1);
+      document.getElementById("reasonBars").innerHTML = activeReasons.map(r => {
+        const w = (r.return_events / maxEv * 100).toFixed(1);
+        const color = r.is_controllable ? "#0f766e" : "#64748b";
+        return `
+          <div class="bar-row" onclick="filterReason('${r.return_reason.replace(/'/g, "\\'")}')">
+            <div class="bar-meta">
+              <span class="bar-name">${r.return_reason} <span style="color:#64748b;font-weight:400">(${r.reason_category})</span></span>
+              <span class="bar-stat">${r.return_events} (${r.share_pct}%) &bull; ${fmtInr(r.total_refund)}</span>
+            </div>
+            <div class="bar-track"><div class="bar-fill" style="width:${w}%;background:${color}"></div></div>
+          </div>`;
+      }).join("");
+
+      const topRate = [...activeProds].sort((a, b) => (b.return_rate_pct - a.return_rate_pct) || (b.total_refund - a.total_refund)).slice(0, 10);
+      const maxPr = Math.max(...topRate.map(p => p.return_rate_pct), 1);
+      document.getElementById("topRateBars").innerHTML = topRate.map(p => `
+        <div class="bar-row">
+          <div class="bar-meta">
+            <span class="bar-name">${p.product_name} <span style="color:#64748b;font-weight:400">(${p.product_id})</span></span>
+            <span class="bar-stat">${p.return_rate_pct.toFixed(2)}% (${p.units_returned}/${p.units_sold})</span>
+          </div>
+          <div class="bar-track"><div class="bar-fill" style="width:${(p.return_rate_pct / maxPr * 100).toFixed(1)}%;background:#dc2626"></div></div>
+        </div>`).join("");
+
+      const topRefund = [...activeProds].sort((a, b) => b.total_refund - a.total_refund).slice(0, 5);
+      const maxRf = Math.max(...topRefund.map(p => p.total_refund), 1);
+      document.getElementById("topRefundBars").innerHTML = topRefund.map(p => `
+        <div class="bar-row">
+          <div class="bar-meta">
+            <span class="bar-name">${p.product_name}</span>
+            <span class="bar-stat">${fmtInr(p.total_refund)} (${p.return_rate_pct.toFixed(1)}%)</span>
+          </div>
+          <div class="bar-track"><div class="bar-fill" style="width:${(p.total_refund / maxRf * 100).toFixed(1)}%;background:#1d4ed8"></div></div>
+        </div>`).join("");
+
+      const activeChannels = chanMap.filter(ch => ch.units_sold > 0).map(ch => ({
+        ...ch,
+        return_rate_pct: Number((ch.units_returned / ch.units_sold * 100).toFixed(2)),
+      })).sort((a, b) => b.return_rate_pct - a.return_rate_pct);
+      document.getElementById("channelTable").innerHTML = activeChannels.map(ch => `
+        <tr>
+          <td><strong>${ch.channel}</strong></td>
+          <td class="num">${fmtNum(ch.units_sold)}</td>
+          <td class="num">${fmtNum(ch.units_returned)}</td>
+          <td class="num">${riskBadge(ch.return_rate_pct)}</td>
+          <td class="num">${fmtInr(ch.total_refund)}</td>
+        </tr>`).join("");
+
+      const monthlyActive = monthMap.slice(startIdx, endIdx + 1).filter(m => m.units_sold > 0).map(m => ({
+        ...m,
+        return_rate_pct: Number((m.units_returned / m.units_sold * 100).toFixed(2)),
+      }));
+      renderMonthlySvg(monthlyActive);
+
+      allProductsCache = [...activeProds].sort((a, b) => b.return_rate_pct - a.return_rate_pct);
+      renderProductsTable();
+    }
+
+    function renderProductsTable() {
+      const q = (document.getElementById("prodSearch").value || "").toLowerCase();
+      const rows = allProductsCache.filter(p =>
+        !q || p.product_name.toLowerCase().includes(q) || p.product_id.toLowerCase().includes(q) || p.brand.toLowerCase().includes(q)
+      );
+      document.getElementById("allProductsBody").innerHTML = rows.map(p => `
+        <tr>
+          <td><code>${p.product_id}</code></td>
+          <td><strong>${p.product_name}</strong></td>
+          <td>${p.category}</td>
+          <td>${p.brand}</td>
+          <td class="num">${fmtNum(p.units_sold)}</td>
+          <td class="num">${fmtNum(p.units_returned)}</td>
+          <td class="num">${riskBadge(p.return_rate_pct)}</td>
+          <td class="num">${fmtInr(p.gross_revenue)}</td>
+          <td class="num">${fmtInr(p.total_refund)}</td>
+        </tr>`).join("");
+    }
+
+    function renderMonthlySvg(rows) {
+      const box = document.getElementById("monthlyChart");
+      if (!rows.length) { box.innerHTML = "<p>No monthly data in selected range.</p>"; return; }
+      const W = 980, H = 260, padL = 74, padR = 56, padT = 20, padB = 46;
+      const plotW = W - padL - padR, plotH = H - padT - padB;
+      const maxRef = Math.max(...rows.map(r => r.total_refund), 100);
+      const maxRate = Math.max(...rows.map(r => r.return_rate_pct), 5);
+      const step = plotW / rows.length;
+      const barW = Math.max(8, step * 0.56);
+
+      let bars = "", pts = [], xLabels = "";
+      rows.forEach((r, i) => {
+        const cx = padL + i * step + step / 2;
+        const bh = (r.total_refund / maxRef) * plotH;
+        const by = padT + plotH - bh;
+        bars += `<rect x="${(cx - barW / 2).toFixed(1)}" y="${by.toFixed(1)}" width="${barW.toFixed(1)}" height="${bh.toFixed(1)}" rx="3" fill="#93c5fd"><title>${r.year_month}: ${fmtInr(r.total_refund)} | Rate ${r.return_rate_pct}%</title></rect>`;
+        const ly = padT + plotH - (r.return_rate_pct / (maxRate * 1.15)) * plotH;
+        pts.push([cx, ly, r]);
+        if (rows.length <= 14 || i % 2 === 0 || i === rows.length - 1) {
+          xLabels += `<text x="${cx.toFixed(1)}" y="${H - 18}" text-anchor="middle" font-size="10" fill="#64748b">${r.year_month}</text>`;
+        }
+      });
+
+      const poly = pts.map(p => `${p[0].toFixed(1)},${p[1].toFixed(1)}`).join(" ");
+      const dots = pts.map(p => `<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="3.5" fill="#dc2626" stroke="#fff" stroke-width="1.2"><title>${p[2].year_month}: Return Rate ${p[2].return_rate_pct}% (${fmtNum(p[2].units_returned)} units)</title></circle>`).join("");
+
+      box.innerHTML = `
+        <svg viewBox="0 0 ${W} ${H}" style="width:100%;min-width:640px;height:auto;">
+          <line x1="${padL}" y1="${padT + plotH}" x2="${W - padR}" y2="${padT + plotH}" stroke="#cbd5e1" />
+          <text x="${padL - 8}" y="${padT + 10}" text-anchor="end" font-size="10" fill="#2563eb">${fmtInrShort(maxRef)}</text>
+          <text x="${padL - 8}" y="${padT + plotH}" text-anchor="end" font-size="10" fill="#64748b">₹0</text>
+          <text x="${W - padR + 8}" y="${padT + 10}" text-anchor="start" font-size="10" fill="#dc2626">${(maxRate * 1.15).toFixed(1)}%</text>
+          <text x="${W - padR + 8}" y="${padT + plotH}" text-anchor="start" font-size="10" fill="#64748b">0%</text>
+          ${bars}
+          <polyline fill="none" stroke="#dc2626" stroke-width="2.4" points="${poly}" />
+          ${dots}
+          ${xLabels}
+        </svg>`;
+    }
+
+    function renderDQ() {
+      const d = WAREHOUSE.dq;
+      const s = d.summary;
+      document.getElementById("dqKpiGrid").innerHTML = `
+        <div class="kpi-card"><div class="kpi-label">Raw Return Rows</div><div class="kpi-val">${fmtNum(s.raw_returns_rows)}</div><div class="kpi-sub">-${s.exact_duplicates_removed} exact duplicates removed</div></div>
+        <div class="kpi-card ok"><div class="kpi-label">Matched Returns</div><div class="kpi-val">${fmtNum(s.matched_returns_rows)}</div><div class="kpi-sub">${fmtInr(s.total_clean_refund_matched)} cleaned refunds</div></div>
+        <div class="kpi-card danger"><div class="kpi-label">Orphan Returns</div><div class="kpi-val">${fmtNum(s.orphan_returns_rows)}</div><div class="kpi-sub">${s.orphan_missing_order} missing order + ${s.orphan_order_product_mismatch} mismatch</div></div>
+        <div class="kpi-card warn"><div class="kpi-label">Over-Returns Capped</div><div class="kpi-val">${fmtNum(s.over_return_rows_capped)}</div><div class="kpi-sub">${fmtNum(s.repeated_return_rows)} repeated &bull; ${fmtNum(s.partial_return_rows)} partial</div></div>
+      `;
+      document.getElementById("dqChecksBody").innerHTML = d.checks.map(c => `
+        <tr><td><strong>${c.check}</strong></td><td><span class="badge ${c.status === 'PASS' ? 'badge-low' : 'badge-high'}">${c.status}</span></td><td>${c.detail}</td></tr>`).join("");
+      const rem = [
+        ["Exact duplicates removed", s.exact_duplicates_removed],
+        ["Mixed non-ISO dates parsed", s.non_iso_dates_parsed],
+        ["Unparseable dates imputed", s.unparseable_dates_imputed],
+        ["Messy return reasons standardized", s.messy_reasons_standardized],
+        ["Null reasons mapped to Unknown", s.null_reasons_imputed],
+        ["Negative refunds fixed via abs()", s.negative_refunds_fixed],
+        ["Null refunds imputed", s.null_refunds_imputed],
+        ["Invalid quantities (<=0) zeroed", s.invalid_qty_zeroed],
+        ["Over-return rows capped at ordered qty", s.over_return_rows_capped],
+      ];
+      document.getElementById("dqRemediationBody").innerHTML = rem.map(r => `<tr><td>${r[0]}</td><td class="num"><strong>${fmtNum(r[1])}</strong></td></tr>`).join("");
+      document.getElementById("orphanBody").innerHTML = d.orphans.map(o => `
+        <tr>
+          <td><code>${o.return_id}</code></td><td><code>${o.order_id}</code></td>
+          <td>${o.product_name} (${o.product_id})</td><td>${o.category}</td>
+          <td>${o.return_date}</td><td>${o.return_reason}</td>
+          <td><span class="badge badge-high">${o.orphan_type}</span></td>
+          <td class="num">${fmtInr(o.clean_refund_amount)}</td>
+          <td><span class="badge badge-info">${o.refund_status}</span></td>
+        </tr>`).join("");
+    }
+
+    async function boot() {
+      try {
+        const res = await fetch("./assets/dashboard_data.json");
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        WAREHOUSE = await res.json();
+        initFilters();
+        renderDashboard();
+        renderDQ();
+      } catch (err) {
+        document.getElementById("scopePill").textContent = "Data load error";
+      }
+    }
+    boot();
+  </script>
+</body>
+</html>

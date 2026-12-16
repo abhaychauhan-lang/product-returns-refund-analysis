@@ -1,0 +1,51 @@
+product_id,product_name,category,sub_category,brand,unit_price,unit_cost,supplier_id,launch_date
+PROD-001,Classic Cotton Crewneck Tee,Apparel & Footwear,Tops,NordicWear,10369.15,4933.84,SUP-11,2023-02-01
+PROD-002,Slim Fit Chino Trousers,Apparel & Footwear,Bottoms,UrbanThread,3101.65,1454.06,SUP-12,2023-09-19
+PROD-003,Running Mesh Sneakers,Apparel & Footwear,Footwear,StridePro,3569.15,1572.92,SUP-14,2023-03-08
+PROD-004,Waterproof Trench Coat,Apparel & Footwear,Outerwear,NordicWear,8966.65,3998.46,SUP-04,2023-06-14
+PROD-005,Merino Wool Cardigan,Apparel & Footwear,Tops,AlpineKnit,8074.15,3823.83,SUP-10,2023-04-12
+PROD-006,Leather Chelsea Boots,Apparel & Footwear,Footwear,StridePro,10199.15,4935.27,SUP-14,2023-06-12
+PROD-007,High-Rise Yoga Leggings,Apparel & Footwear,Activewear,FlexForm,10454.15,4679.32,SUP-01,2023-07-01
+PROD-008,Linen Button-Down Shirt,Apparel & Footwear,Tops,UrbanThread,3824.15,1788.26,SUP-15,2023-05-14
+PROD-009,Noise-Cancelling Wireless Earbuds,Electronics,Audio,SoundCoreX,16149.15,10445.82,SUP-03,2023-10-18
+PROD-010,4K USB-C Docking Station,Electronics,Accessories,VoltLink,8499.15,5283.06,SUP-11,2023-07-26
+PROD-011,Mechanical Gaming Keyboard,Electronics,Peripherals,KeyCraft,20526.65,13769.84,SUP-05,2023-02-05
+PROD-012,Smart Fitness Watch Pro,Electronics,Wearables,PulseTech,35911.65,22922.33,SUP-05,2023-11-24
+PROD-013,Portable SSD 1TB NVMe,Electronics,Storage,VoltLink,30089.15,18618.88,SUP-01,2023-10-21
+PROD-014,HD Webcam with Ring Light,Electronics,Peripherals,KeyCraft,34169.15,22939.02,SUP-12,2023-04-12
+PROD-015,Bluetooth Portable Speaker,Electronics,Audio,SoundCoreX,21419.15,13120.06,SUP-02,2023-03-31
+PROD-016,Wireless Ergonomic Mouse,Electronics,Peripherals,KeyCraft,29579.15,19427.13,SUP-12,2023-01-29
+PROD-017,Stainless Steel French Press,Home & Kitchen,Coffee & Tea,BrewHaven,13089.15,7267.23,SUP-05,2023-10-18
+PROD-018,Non-Stick Ceramic Skillet 12in,Home & Kitchen,Cookware,ChefCraft,2294.15,1204.16,SUP-07,2023-04-11
+PROD-019,HEPA Air Purifier Compact,Home & Kitchen,Appliances,PureAir,16999.15,8688.79,SUP-05,2023-11-09
+PROD-020,Memory Foam Ergonomic Pillow,Home & Kitchen,Bedding,RestWell,6969.15,3868.01,SUP-12,2023-07-04
+PROD-021,Digital Kitchen Food Scale,Home & Kitchen,Gadgets,ChefCraft,13599.15,7855.33,SUP-03,2023-04-28
+PROD-022,Bamboo Drawer Organizer Set,Home & Kitchen,Storage,NeatNest,2124.15,1209.85,SUP-07,2023-09-12
+PROD-023,Electric Gooseneck Kettle,Home & Kitchen,Coffee & Tea,BrewHaven,4589.15,2383.62,SUP-11,2023-07-01
+PROD-024,Insulated Hydration Flask 32oz,Sports & Outdoors,Hydration,TrailPeak,8159.15,4108.02,SUP-10,2023-09-07
+PROD-025,Adjustable Dumbbell Pair 25lb,Sports & Outdoors,Fitness,IronCore,6884.15,3360.97,SUP-15,2023-05-04
+PROD-026,Ultralight Camping Hammock,Sports & Outdoors,Camping,TrailPeak,14874.15,7444.82,SUP-15,2023-10-06
+PROD-027,Resistance Bands Pro Set,Sports & Outdoors,Fitness,IronCore,12961.65,6685.45,SUP-05,2023-09-26
+PROD-028,Polarized Cycling Sunglasses,Sports & Outdoors,Cycling,AeroRide,3016.65,1557.56,SUP-04,2023-09-14
+PROD-029,Waterproof Trail Backpack 30L,Sports & Outdoors,Camping,TrailPeak,6119.15,3017.4,SUP-13,2023-06-19
+PROD-030,Non-Slip Cork Yoga Mat,Sports & Outdoors,Yoga,FlexForm,12621.65,6491.95,SUP-10,2023-04-23
+PROD-031,Vitamin C Brightening Serum,Beauty & Personal Care,Skincare,LuminaLab,5014.15,1778.69,SUP-07,2023-10-04
+PROD-032,Ionic Ceramic Hair Dryer,Beauty & Personal Care,Hair Tools,VelvetGlow,1614.15,596.68,SUP-03,2023-08-30
+PROD-033,Hyaluronic Acid Moisturizer,Beauty & Personal Care,Skincare,LuminaLab,1954.15,703.44,SUP-14,2023-04-20
+PROD-034,Electric Sonic Facial Brush,Beauty & Personal Care,Devices,VelvetGlow,5014.15,1933.09,SUP-01,2023-04-18
+PROD-035,Botanical Beard Grooming Kit,Beauty & Personal Care,Grooming,OakMan,7394.15,2936.88,SUP-02,2023-01-24
+PROD-036,SPF 50 Mineral Sunscreen,Beauty & Personal Care,Skincare,LuminaLab,4419.15,1796.91,SUP-09,2023-02-28
+PROD-037,Aromatherapy Essential Oil Set,Beauty & Personal Care,Wellness,PureCalm,4334.15,1602.59,SUP-08,2023-07-18
+PROD-038,RFID Blocking Leather Wallet,Accessories,Wallets,HeritageCo,5269.15,2328.58,SUP-14,2023-01-04
+PROD-039,Canvas Weekender Duffel Bag,Accessories,Bags,HeritageCo,2634.15,1037.06,SUP-11,2023-09-01
+PROD-040,Minimalist Analog Wristwatch,Accessories,Watches,ChronosOne,3909.15,1701.47,SUP-12,2023-12-09
+PROD-041,Blue-Light Blocking Glasses,Accessories,Eyewear,AeroRide,2336.65,939.03,SUP-01,2023-03-28
+PROD-042,Laptop Sleeve 15-inch Felt,Accessories,Tech Bags,UrbanThread,6289.15,2780.82,SUP-13,2023-06-17
+PROD-043,Braided Nylon Watch Band,Accessories,Watches,ChronosOne,4121.65,1673.18,SUP-08,2023-08-15
+PROD-044,Silk Patterned Neck Scarf,Accessories,Scarves,NordicWear,3611.65,1435.49,SUP-01,2023-07-14
+PROD-045,Hardcover Dotted Bullet Journal,Books & Stationery,Notebooks,PaperCraft,2336.65,1241.54,SUP-12,2023-02-03
+PROD-046,Fountain Pen Fine Nib Set,Books & Stationery,Writing,InkWell,3866.65,1939.16,SUP-05,2023-06-21
+PROD-047,Data Engineering Design Patterns,Books & Stationery,Books,TechPress,3484.15,1706.86,SUP-02,2023-11-20
+PROD-048,SQL Performance Tuning Guide,Books & Stationery,Books,TechPress,3399.15,1818.36,SUP-04,2023-12-12
+PROD-049,Desk Leather Blotter Pad,Books & Stationery,Desk,PaperCraft,1231.65,581.66,SUP-03,2023-09-30
+PROD-050,Archival Gel Pen 12-Pack,Books & Stationery,Writing,InkWell,2846.65,1354.19,SUP-05,2023-04-13

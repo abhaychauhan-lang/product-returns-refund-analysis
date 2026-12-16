@@ -1,0 +1,51 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+env/
+venv/
+.venv/
+*.egg-info/
+dist/
+build/
+.eggs/
+
+# Jupyter
+.ipynb_checkpoints/
+*.ipynb_checkpoints
+
+# Data (keep raw/cleaned tracked but ignore large intermediates)
+data/raw/*.csv.bak
+data/tmp/
+
+# Environment variables
+.env
+.env.local
+*.env
+
+# Oracle credentials
+wallet/
+tnsnames.ora
+sqlnet.ora
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+
+# Power BI
+*.pbix
+
+# Logs
+*.log
+logs/
+
+# pytest
+.pytest_cache/
+htmlcov/
+.coverage

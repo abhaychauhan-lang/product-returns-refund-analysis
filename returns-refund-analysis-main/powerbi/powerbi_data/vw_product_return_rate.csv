@@ -1,0 +1,51 @@
+product_id,product_name,category,sub_category,brand,unit_price,unit_cost,supplier_id,launch_date,units_sold,gross_revenue,order_lines,return_events,units_returned,total_refund_amount,return_rate_pct
+PROD-003,Running Mesh Sneakers,Apparel & Footwear,Footwear,StridePro,3569.15,1572.92,SUP-14,2023-03-08,372,1260088.62,227,85,102,354238.21,27.42
+PROD-006,Leather Chelsea Boots,Apparel & Footwear,Footwear,StridePro,10199.15,4935.27,SUP-14,2023-06-12,355,3465161.24,226,61,81,805732.86,22.82
+PROD-005,Merino Wool Cardigan,Apparel & Footwear,Tops,AlpineKnit,8074.15,3823.83,SUP-10,2023-04-12,406,3129540.3,247,62,81,637454.09,19.95
+PROD-004,Waterproof Trench Coat,Apparel & Footwear,Outerwear,NordicWear,8966.65,3998.46,SUP-04,2023-06-14,402,3422121.73,233,51,65,575210.55,16.17
+PROD-007,High-Rise Yoga Leggings,Apparel & Footwear,Activewear,FlexForm,10454.15,4679.32,SUP-01,2023-07-01,370,3686656.02,226,43,59,586477.84,15.95
+PROD-009,Noise-Cancelling Wireless Earbuds,Electronics,Audio,SoundCoreX,16149.15,10445.82,SUP-03,2023-10-18,384,5893632.35,229,45,59,910812.08,15.36
+PROD-014,HD Webcam with Ring Light,Electronics,Peripherals,KeyCraft,34169.15,22939.02,SUP-12,2023-04-12,451,14706402.35,264,47,67,2338878.35,14.86
+PROD-001,Classic Cotton Crewneck Tee,Apparel & Footwear,Tops,NordicWear,10369.15,4933.84,SUP-11,2023-02-01,426,4192247.36,251,51,62,622149.02,14.55
+PROD-016,Wireless Ergonomic Mouse,Electronics,Peripherals,KeyCraft,29579.15,19427.13,SUP-12,2023-01-29,355,10021416.13,207,33,47,1351767.17,13.24
+PROD-027,Resistance Bands Pro Set,Sports & Outdoors,Fitness,IronCore,12961.65,6685.45,SUP-05,2023-09-26,389,4826270.49,228,39,51,638361.28,13.11
+PROD-015,Bluetooth Portable Speaker,Electronics,Audio,SoundCoreX,21419.15,13120.06,SUP-02,2023-03-31,340,6964436.76,215,28,41,840701.66,12.06
+PROD-002,Slim Fit Chino Trousers,Apparel & Footwear,Bottoms,UrbanThread,3101.65,1454.06,SUP-12,2023-09-19,437,1284393.46,249,36,51,156168.11,11.67
+PROD-008,Linen Button-Down Shirt,Apparel & Footwear,Tops,UrbanThread,3824.15,1788.26,SUP-15,2023-05-14,439,1599833.32,256,44,50,185088.88,11.39
+PROD-029,Waterproof Trail Backpack 30L,Sports & Outdoors,Camping,TrailPeak,6119.15,3017.4,SUP-13,2023-06-19,346,2006469.09,213,34,37,213864.25,10.69
+PROD-042,Laptop Sleeve 15-inch Felt,Accessories,Tech Bags,UrbanThread,6289.15,2780.82,SUP-13,2023-06-17,358,2138310.74,218,27,36,211629.86,10.06
+PROD-019,HEPA Air Purifier Compact,Home & Kitchen,Appliances,PureAir,16999.15,8688.79,SUP-05,2023-11-09,362,5829008.71,216,27,35,565221.77,9.67
+PROD-010,4K USB-C Docking Station,Electronics,Accessories,VoltLink,8499.15,5283.06,SUP-11,2023-07-26,380,3059693.72,221,26,36,292795.68,9.47
+PROD-013,Portable SSD 1TB NVMe,Electronics,Storage,VoltLink,30089.15,18618.88,SUP-01,2023-10-21,434,12398234.48,259,34,41,1212592.78,9.45
+PROD-038,RFID Blocking Leather Wallet,Accessories,Wallets,HeritageCo,5269.15,2328.58,SUP-14,2023-01-04,390,1961440.88,231,27,36,177570.34,9.23
+PROD-026,Ultralight Camping Hammock,Sports & Outdoors,Camping,TrailPeak,14874.15,7444.82,SUP-15,2023-10-06,349,4933011.94,214,24,32,472997.98,9.17
+PROD-030,Non-Slip Cork Yoga Mat,Sports & Outdoors,Yoga,FlexForm,12621.65,6491.95,SUP-10,2023-04-23,365,4395489.7,236,25,33,395057.67,9.04
+PROD-011,Mechanical Gaming Keyboard,Electronics,Peripherals,KeyCraft,20526.65,13769.84,SUP-05,2023-02-05,427,8347162.43,249,29,37,720485.45,8.67
+PROD-023,Electric Gooseneck Kettle,Home & Kitchen,Coffee & Tea,BrewHaven,4589.15,2383.62,SUP-11,2023-07-01,357,1558245.72,222,22,30,130790.77,8.4
+PROD-022,Bamboo Drawer Organizer Set,Home & Kitchen,Storage,NeatNest,2124.15,1209.85,SUP-07,2023-09-12,370,755772.54,221,19,30,61600.35,8.11
+PROD-044,Silk Patterned Neck Scarf,Accessories,Scarves,NordicWear,3611.65,1435.49,SUP-01,2023-07-14,463,1576304.87,255,19,37,127130.09,7.99
+PROD-028,Polarized Cycling Sunglasses,Sports & Outdoors,Cycling,AeroRide,3016.65,1557.56,SUP-04,2023-09-14,352,1012689.62,206,21,27,79036.26,7.67
+PROD-012,Smart Fitness Watch Pro,Electronics,Wearables,PulseTech,35911.65,22922.33,SUP-05,2023-11-24,370,12716315.43,244,24,28,958841.07,7.57
+PROD-024,Insulated Hydration Flask 32oz,Sports & Outdoors,Hydration,TrailPeak,8159.15,4108.02,SUP-10,2023-09-07,358,2783085.86,211,17,25,199491.21,6.98
+PROD-020,Memory Foam Ergonomic Pillow,Home & Kitchen,Bedding,RestWell,6969.15,3868.01,SUP-12,2023-07-04,353,2347906.41,212,21,24,158199.69,6.8
+PROD-032,Ionic Ceramic Hair Dryer,Beauty & Personal Care,Hair Tools,VelvetGlow,1614.15,596.68,SUP-03,2023-08-30,353,542435.27,211,16,24,37448.29,6.8
+PROD-025,Adjustable Dumbbell Pair 25lb,Sports & Outdoors,Fitness,IronCore,6884.15,3360.97,SUP-15,2023-05-04,402,2638350.31,237,19,26,169005.87,6.47
+PROD-033,Hyaluronic Acid Moisturizer,Beauty & Personal Care,Skincare,LuminaLab,1954.15,703.44,SUP-14,2023-04-20,372,689717.41,228,15,24,46117.94,6.45
+PROD-021,Digital Kitchen Food Scale,Home & Kitchen,Gadgets,ChefCraft,13599.15,7855.33,SUP-03,2023-04-28,353,4561834.9,212,18,22,285582.16,6.23
+PROD-041,Blue-Light Blocking Glasses,Accessories,Eyewear,AeroRide,2336.65,939.03,SUP-01,2023-03-28,342,764785.72,213,18,21,50121.16,6.14
+PROD-018,Non-Stick Ceramic Skillet 12in,Home & Kitchen,Cookware,ChefCraft,2294.15,1204.16,SUP-07,2023-04-11,401,877053.62,238,18,24,58730.25,5.99
+PROD-036,SPF 50 Mineral Sunscreen,Beauty & Personal Care,Skincare,LuminaLab,4419.15,1796.91,SUP-09,2023-02-28,379,1594208.22,228,21,22,96779.37,5.8
+PROD-043,Braided Nylon Watch Band,Accessories,Watches,ChronosOne,4121.65,1673.18,SUP-08,2023-08-15,366,1440722.58,228,18,21,86142.47,5.74
+PROD-046,Fountain Pen Fine Nib Set,Books & Stationery,Writing,InkWell,3866.65,1939.16,SUP-05,2023-06-21,386,1428920.68,227,12,22,81973.0,5.7
+PROD-035,Botanical Beard Grooming Kit,Beauty & Personal Care,Grooming,OakMan,7394.15,2936.88,SUP-02,2023-01-24,389,2729550.22,233,17,22,155277.14,5.66
+PROD-017,Stainless Steel French Press,Home & Kitchen,Coffee & Tea,BrewHaven,13089.15,7267.23,SUP-05,2023-10-18,410,5086443.79,250,21,22,269636.52,5.37
+PROD-039,Canvas Weekender Duffel Bag,Accessories,Bags,HeritageCo,2634.15,1037.06,SUP-11,2023-09-01,398,1004796.67,233,17,21,52156.17,5.28
+PROD-040,Minimalist Analog Wristwatch,Accessories,Watches,ChronosOne,3909.15,1701.47,SUP-12,2023-12-09,324,1202845.6,203,13,17,66260.11,5.25
+PROD-031,Vitamin C Brightening Serum,Beauty & Personal Care,Skincare,LuminaLab,5014.15,1778.69,SUP-07,2023-10-04,396,1878801.78,245,15,20,96020.97,5.05
+PROD-047,Data Engineering Design Patterns,Books & Stationery,Books,TechPress,3484.15,1706.86,SUP-02,2023-11-20,386,1273805.38,224,11,18,58011.11,4.66
+PROD-034,Electric Sonic Facial Brush,Beauty & Personal Care,Devices,VelvetGlow,5014.15,1933.09,SUP-01,2023-04-18,341,1629347.8,205,12,15,82733.46,4.4
+PROD-037,Aromatherapy Essential Oil Set,Beauty & Personal Care,Wellness,PureCalm,4334.15,1602.59,SUP-08,2023-07-18,421,1734960.03,241,15,16,70213.22,3.8
+PROD-048,SQL Performance Tuning Guide,Books & Stationery,Books,TechPress,3399.15,1818.36,SUP-04,2023-12-12,385,1256495.96,229,9,13,42659.34,3.38
+PROD-045,Hardcover Dotted Bullet Journal,Books & Stationery,Notebooks,PaperCraft,2336.65,1241.54,SUP-12,2023-02-03,408,903816.42,247,9,11,22899.19,2.7
+PROD-049,Desk Leather Blotter Pad,Books & Stationery,Desk,PaperCraft,1231.65,581.66,SUP-03,2023-09-30,318,371219.52,205,8,8,9298.96,2.52
+PROD-050,Archival Gel Pen 12-Pack,Books & Stationery,Writing,InkWell,2846.65,1354.19,SUP-05,2023-04-13,404,1092544.5,248,6,6,16368.24,1.49

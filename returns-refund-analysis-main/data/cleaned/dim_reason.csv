@@ -1,0 +1,9 @@
+reason_id,return_reason,reason_category,is_controllable
+RSN-01,Defective,Product Quality,1
+RSN-02,Wrong Item,Fulfillment Error,1
+RSN-03,Size/Fit,Sizing & Merchandising,1
+RSN-04,Not as Described,Listing Accuracy,1
+RSN-05,Changed Mind,Customer Preference,0
+RSN-06,Late Delivery,Logistics & SLA,1
+RSN-07,Damaged in Transit,Packaging & Carrier,1
+RSN-08,Unknown,Unclassified,0

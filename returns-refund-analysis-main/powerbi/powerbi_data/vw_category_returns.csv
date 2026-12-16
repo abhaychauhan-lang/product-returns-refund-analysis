@@ -1,0 +1,8 @@
+category,product_count,units_sold,units_returned,gross_revenue,total_refund_amount,return_events,return_rate_pct,refund_pct_of_revenue
+Apparel & Footwear,8,3207,551,22040042.05,3922519.56,433,17.18,17.8
+Electronics,8,3141,356,74107293.65,8626874.24,266,11.33,11.64
+Sports & Outdoors,7,2561,231,22595367.01,2167814.52,179,9.02,9.59
+Home & Kitchen,7,2606,187,21016265.69,1529761.51,146,7.18,7.28
+Accessories,7,2641,189,10089207.06,771010.2,139,7.16,7.64
+Beauty & Personal Care,7,2651,143,10799020.73,584590.39,111,5.39,5.41
+Books & Stationery,6,2287,78,6326802.46,231209.84,55,3.41,3.65
